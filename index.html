@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <title>دراسة هسه سهلة | تطوير: جعفر احمد</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-main: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    * {
+      font-family: var(--font-main);
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #13111c;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(251, 191, 36, 0.13), transparent 36%),
+        radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.11), transparent 42%),
+        repeating-linear-gradient(0deg, rgba(253, 230, 138, 0.03) 0px, rgba(253, 230, 138, 0.03) 1px, transparent 1px, transparent 32px);
+      color: #fefce8;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: filter 0.4s ease, background-color 0.4s ease;
+    }
+
+    body.sleepy-mode-active {
+      background-color: #060914;
+      filter: brightness(0.75) saturate(0.65);
+    }
+
+    .study-panel {
+      background: rgba(24, 22, 38, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      box-shadow: 0 14px 35px -10px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .study-panel:hover {
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    .btn-bounce {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+    }
+
+    .btn-bounce:active {
+      transform: scale(0.97) translateY(2px);
+    }
+
+    @keyframes popSlide {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatSteam {
+      0% { transform: translateY(0) scaleX(1); opacity: 0.75; }
+      50% { transform: translateY(-10px) scaleX(1.15); opacity: 0.45; }
+      100% { transform: translateY(-22px) scaleX(0.9); opacity: 0; }
+    }
+
+    @keyframes catBreathe {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.035); }
+    }
+
+    @keyframes zzzDrift {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.8); }
+      50% { opacity: 1; }
+      100% { opacity: 0; transform: translate(14px, -28px) scale(1.15); }
+    }
+
+    .animate-pop-in {
+      animation: popSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .steam-line {
+      animation: floatSteam 2.4s infinite ease-in-out;
+    }
+
+    .cat-breathing {
+      transform-origin: bottom center;
+      animation: catBreathe 3.4s infinite ease-in-out;
+    }
+
+    .zzz-float {
+      animation: zzzDrift 2.6s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="pb-16 relative">
+
+  <!-- شاشة البداية -->
+  <div id="splash-screen" class="fixed inset-0 z-50 bg-[#0d0b14] flex flex-col items-center justify-center p-6 text-center">
+    <div class="relative z-10 max-w-md w-full space-y-6 animate-pop-in">
+      <div class="w-28 h-28 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 via-orange-500 to-indigo-600 p-1 shadow-2xl">
+        <div class="w-full h-full bg-[#151221] rounded-[22px] flex flex-col items-center justify-center">
+          <span class="text-5xl">📚</span>
+          <span class="text-[10px] font-black tracking-wider text-amber-300 mt-1">STUDY EASY</span>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
+          منصة الدراسة التفاعلية والألعاب التعليمية
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-black text-white">دراسة هسه سهلة</h1>
+        <p class="text-base sm:text-lg font-black text-amber-300">تطوير: جعفر احمد</p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+          <div id="splash-bar" class="h-full bg-gradient-to-l from-amber-400 via-orange-500 to-emerald-400 transition-all duration-150" style="width: 15%"></div>
+        </div>
+        <p class="text-xs text-amber-200/75 font-bold">جاري تجهيز أدوات الدراسة والمؤقتات والألعاب...</p>
+      </div>
+
+      <div>
+        <button onclick="finishSplash()" class="btn-bounce px-8 py-3 rounded-2xl bg-gradient-to-l from-amber-400 to-orange-500 text-slate-950 font-black text-sm sm:text-base shadow-xl">
+          تخطي ⏭️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- بوابة اختيار اللغة لأول مرة -->
+  <div id="first-lang-gate" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="study-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 text-center space-y-5 border-2 border-amber-400/50 animate-pop-in">
+      <div class="text-4xl">🌍</div>
+      <div>
+        <h2 class="text-2xl font-black text-white">اختر اللغة • Choose Language</h2>
+        <p class="text-xs sm:text-sm text-amber-200/80 mt-1">
+          تظهر هذه النافذة أول مرة فقط، ويمكنك تغيير اللغة أو الاسم لاحقاً من الإعدادات
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+        <button onclick="selectFirstTimeLanguage('ar')" class="btn-bounce p-3.5 rounded-2xl bg-slate-900 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 font-extrabold text-white">العربية</button>
+        <button onclick="selectFirstTimeLanguage('en')" class="btn-bounce p-3.5 rounded-2xl bg-slate-900 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 font-extrabold text-white">English</button>
+        <button onclick="selectFirstTimeLanguage('ku')" class="btn-bounce p-3.5 rounded-2xl bg-slate-900 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 font-extrabold text-white">کوردی</button>
+        <button onclick="selectFirstTimeLanguage('tr')" class="btn-bounce p-3.5 rounded-2xl bg-slate-900 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 font-extrabold text-white">Türkçe</button>
+        <button onclick="selectFirstTimeLanguage('fr')" class="btn-bounce p-3.5 rounded-2xl bg-slate-900 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 font-extrabold text-white">Français</button>
+        <button onclick="selectFirstTimeLanguage('es')" class="btn-bounce p-3.5 rounded-2xl bg-slate-900 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 font-extrabold text-white">Español</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- بوابة اختيار الحساب وتعديل الاسم -->
+  <div id="login-gate-modal" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="study-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 space-y-5 border-2 border-indigo-400/50 animate-pop-in">
+      <div class="text-center space-y-1">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-indigo-600 flex items-center justify-center text-2xl font-black text-white shadow-lg">
+          G
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black text-white pt-2" data-i18n="google_picker_title">اختر الحساب للمتابعة</h2>
+        <p class="text-xs text-slate-300" data-i18n="google_picker_sub">تطوير: جعفر احمد • اختر حساب Google أو iPad/Apple وحدد اسمك</p>
+      </div>
+
+      <div id="google-accounts-list" class="space-y-2.5 max-h-48 overflow-y-auto pr-1"></div>
+
+      <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2.5">
+        <p class="text-xs font-black text-amber-300" data-i18n="add_google_lbl">إضافة حساب أو تعديل الاسم:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="gate-custom-name" type="text" placeholder="الاسم (مثال: جعفر احمد)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white font-bold focus:outline-none focus:border-amber-400" />
+          <input id="gate-custom-email" type="email" placeholder="example@gmail.com" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <button onclick="addAndSelectGoogleAccount()" class="btn-bounce w-full py-2.5 rounded-xl bg-gradient-to-l from-amber-400 to-orange-500 text-slate-950 font-black text-xs sm:text-sm">
+          متابعة بهذا الحساب والاسم
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شاشة وضع النوم للتطبيق -->
+  <div id="sleepy-night-overlay" class="hidden fixed inset-0 z-40 bg-[#040610]/92 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative max-w-md w-full study-panel rounded-3xl p-7 text-center space-y-5 border-2 border-indigo-400/50 animate-pop-in">
+      <div class="relative inline-block">
+        <span class="text-7xl block">😴</span>
+        <span class="zzz-float absolute -top-2 -right-3 text-base font-black text-sky-300">Zzz</span>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-2xl font-black text-white" data-i18n="sleepy_heading">وضع النوم مفعل حالياً 😴</h2>
+        <p class="text-xs sm:text-sm text-indigo-200 leading-relaxed" data-i18n="sleepy_body">
+          التطبيق في وضع الراحة الآن. يمكنك إيقاظه في أي وقت لمتابعة الدراسة والحفاظ على الستريك اليومي.
+        </p>
+      </div>
+
+      <button onclick="wakeUpApplication()" class="btn-bounce w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-amber-400 via-orange-400 to-yellow-300 text-slate-950 font-black text-sm sm:text-base shadow-xl" data-i18n="wake_up_btn">
+        إيقاظ التطبيق ومتابعة الدراسة
+      </button>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-30 bg-[#13111c]/90 backdrop-blur-md border-b border-amber-400/25 px-3 sm:px-6 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-indigo-600 flex items-center justify-center text-2xl font-black shadow-lg shrink-0">
+          🎓
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="hdr-player-name" class="text-sm sm:text-base font-black text-amber-300">جعفر احمد</span>
+            <button onclick="openModal('edit-name-modal')" title="تعديل الاسم" class="text-xs px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 border border-slate-700">
+              ✏️
+            </button>
+            <button onclick="openGoogleAccountSwitcher()" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-slate-700">
+              <span data-i18n="btn_switch_acc">تبديل الحساب</span> • <span id="hdr-account-email" class="hidden sm:inline">jaafar.ahmed@gmail.com</span>
+            </button>
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">
+              تطوير: جعفر احمد
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mt-1 text-xs font-extrabold">
+            <span id="hdr-streak" class="text-orange-400">🔥 0 ستريك</span>
+            <span class="text-slate-600">•</span>
+            <span id="hdr-today-mins" class="text-amber-300">⏱️ 0 / 10 د اليوم</span>
+            <span class="text-slate-600">•</span>
+            <span id="hdr-xp" class="text-emerald-400">0 XP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="hdr-lang-select" onchange="applyLanguage(this.value)" class="px-2.5 py-2 rounded-xl bg-slate-900 border border-amber-400/30 text-xs sm:text-sm font-bold text-white focus:outline-none">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="ku">کوردی</option>
+          <option value="tr">Türkçe</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+        </select>
+
+        <button onclick="triggerSleepyMode()" class="btn-bounce px-2.5 py-2 rounded-xl bg-indigo-950 border border-indigo-400/40 text-indigo-200 text-xs font-extrabold">
+          😴 <span class="hidden sm:inline" data-i18n="nav_sleepy">وضع النوم</span>
+        </button>
+
+        <button onclick="downloadStandaloneHtml()" class="btn-bounce px-3.5 py-2 rounded-xl bg-gradient-to-l from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 text-xs sm:text-sm font-black shadow-lg">
+          ⬇️ <span data-i18n="nav_download">تنزيل الملف</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- إشعار منبثق -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div id="toast-msg" class="px-5 py-3 rounded-2xl bg-slate-900/95 border border-amber-400/60 text-amber-100 font-extrabold text-xs sm:text-sm shadow-2xl"></div>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 space-y-6">
+
+    <!-- بطاقة الترحيب والبيانات الدراسية (بدون صفوف دراسية) -->
+    <section class="study-panel rounded-3xl p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-black text-amber-300">دراسة هسه سهلة • تطوير: جعفر احمد</span>
+          <h2 class="text-lg sm:text-2xl font-black text-white mt-0.5">
+            <span data-i18n="welcome_hero">أهلاً بك يا</span>
+            <span id="hero-name-span" class="text-amber-300">جعفر احمد</span>
+          </h2>
+        </div>
+        <span id="streak-rule-pill" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-amber-300" data-i18n="streak_rule_txt">
+          الستريك يزيد عند دراسة 10 دقائق أو أكثر يومياً، ويبقى في مكانه عند عدم الدراسة
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs font-extrabold text-amber-200/90 mb-1" data-i18n="lbl_country">الدولة / المنهج:</label>
+          <select id="sel-country" onchange="saveStudyProfile()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm font-bold text-white">
+            <option value="العراق">العراق</option>
+            <option value="السعودية">السعودية</option>
+            <option value="مصر">مصر</option>
+            <option value="الأردن">الأردن</option>
+            <option value="الإمارات">الإمارات</option>
+            <option value="الكويت">الكويت</option>
+            <option value="منهج دولي">منهج دولي</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-amber-200/90 mb-1" data-i18n="lbl_subject">المادة الدراسية:</label>
+          <select id="sel-subject" onchange="saveStudyProfile()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm font-bold text-white">
+            <option value="الاجتماعيات">الاجتماعيات</option>
+            <option value="الفيزياء">الفيزياء</option>
+            <option value="الكيمياء">الكيمياء</option>
+            <option value="الأحياء">الأحياء</option>
+            <option value="الرياضيات">الرياضيات</option>
+            <option value="اللغة العربية">اللغة العربية</option>
+            <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+            <option value="العلوم العامة">العلوم العامة</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-amber-200/90 mb-1" data-i18n="lbl_hours">الهدف اليومي للدراسة:</label>
+          <select id="sel-target-hours" onchange="saveStudyProfile()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm font-bold text-white">
+            <option value="1">ساعة واحدة يومياً</option>
+            <option value="2" selected>ساعتان يومياً</option>
+            <option value="3">3 ساعات يومياً</option>
+            <option value="4">4 ساعات يومياً</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- الكاميرا والصور + المساعد الذكي للأسئلة -->
+    <section class="study-panel rounded-3xl p-4 sm:p-6 border-sky-400/30 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-sky-300" data-i18n="photos_sec_title">
+            تصوير المواد الدراسية والأسئلة الذكية
+          </h3>
+          <p class="text-xs text-slate-300 mt-0.5" data-i18n="photos_sec_desc">
+            التقط صورة بالكاميرا أو اختر صوراً من المعرض ليقوم المساعد الدراسي بطرح أسئلة عليها والإجابة عن استفساراتك.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="db-photo-count" class="text-xs font-extrabold px-3 py-2 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-400/30">
+            0 صورة
+          </span>
+
+          <label class="btn-bounce cursor-pointer px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-lg">
+            📷 <span data-i18n="btn_take_camera">تصوير بالكاميرا</span>
+            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="ingestPhotoFiles(event)" />
+          </label>
+
+          <label class="btn-bounce cursor-pointer px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm shadow-lg">
+            🖼️ <span data-i18n="btn_pick_gallery">اختيار من المعرض</span>
+            <input type="file" accept="image/*" multiple class="hidden" onchange="ingestPhotoFiles(event)" />
+          </label>
+
+          <button onclick="generateQuizFromAllPhotos()" class="btn-bounce px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-lg">
+            ⚡ <span data-i18n="btn_ask_photos">طرح أسئلة من الصور</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="exam-photos-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 max-h-56 overflow-y-auto p-1"></div>
+
+      <!-- سؤال ومساعد دراسي تفاعلي -->
+      <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
+        <div id="ai-photo-question-box" class="text-xs sm:text-sm font-bold text-amber-200">
+          ارفع صورة أو صوّر صفحة من كتابك ليبدأ طرح الأسئلة الدراسية عليها.
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="ai-study-query" type="text" placeholder="اسأل المساعد الدراسي عن أي درس أو سؤال..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+          <button onclick="askStudyAssistant()" class="btn-bounce px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs sm:text-sm" data-i18n="btn_ask_ai">
+            إرسال السؤال
+          </button>
+        </div>
+        <div id="ai-study-reply" class="text-xs sm:text-sm text-emerald-300 font-semibold leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- الأصوات الهادئة والموسيقى -->
+    <section class="study-panel rounded-3xl p-4 sm:p-6 border-teal-400/30">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-teal-300" data-i18n="soundscape_title">
+            أصوات الطبيعة والموسيقى الهادئة
+          </h3>
+          <p class="text-xs text-slate-300 mt-0.5" data-i18n="soundscape_sub">
+            أصوات مطر، غابة، وموسيقى نوم هادئة للتركيز والاسترخاء
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleSoundscape('rain')" id="snd-btn-rain" class="btn-bounce px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-sky-400 text-xs font-extrabold text-sky-200">
+            🌧️ <span data-i18n="snd_rain">مطر</span>
+          </button>
+          <button onclick="toggleSoundscape('forest')" id="snd-btn-forest" class="btn-bounce px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-emerald-400 text-xs font-extrabold text-emerald-200">
+            🌲 <span data-i18n="snd_forest">غابة</span>
+          </button>
+          <button onclick="toggleSoundscape('sleep')" id="snd-btn-sleep" class="btn-bounce px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs font-extrabold text-indigo-200">
+            🌙 <span data-i18n="snd_sleep">موسيقى نوم هادئة</span>
+          </button>
+          <button onclick="toggleSoundscape('calm')" id="snd-btn-calm" class="btn-bounce px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-teal-400 text-xs font-extrabold text-teal-200">
+            🌿 <span data-i18n="snd_calm">هادئة</span>
+          </button>
+          <button onclick="stopSoundscape()" class="btn-bounce px-3 py-2 rounded-xl bg-rose-950/70 border border-rose-500/40 text-xs font-extrabold text-rose-200">
+            ⏹️ <span data-i18n="snd_stop">إيقاف</span>
+          </button>
+          <div class="flex items-center gap-1.5 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
+            <span class="text-xs">🔊</span>
+            <input id="soundscape-vol" type="range" min="0" max="1" step="0.05" value="0.35" oninput="updateSoundscapeVolume(this.value)" class="w-20 accent-teal-400" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- اختيار طريقة الدراسة: دراسة ترفيهية VS دراسة عادية -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <button onclick="setMainStudyMode('recreational')" id="mode-btn-recreational" class="btn-bounce text-right p-5 sm:p-6 rounded-3xl border-2 border-amber-400 bg-gradient-to-br from-amber-500/20 via-[#181626] to-indigo-950/60 shadow-xl transition-all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-4xl">🎮</span>
+          <span class="text-xs font-black px-3 py-1 rounded-full bg-amber-400 text-slate-950" data-i18n="badge_rec">ألعاب • روبوت • وحدي</span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black text-white" data-i18n="mode_a_title">دراسة ترفيهية</h3>
+        <p class="text-xs sm:text-sm text-amber-100/80 mt-1.5 leading-relaxed" data-i18n="mode_a_desc">
+          ألعاب تعليمية متعددة؛ العب وحدك أو ضد الروبوت باختيار الصعوبة مع عنصر الحظ وسباق الزر.
+        </p>
+      </button>
+
+      <button onclick="setMainStudyMode('standard')" id="mode-btn-standard" class="btn-bounce text-right p-5 sm:p-6 rounded-3xl border-2 border-slate-700 bg-[#181626]/90 hover:border-emerald-400 transition-all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-4xl">📖</span>
+          <span class="text-xs font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30" data-i18n="badge_std">كتابة • صوت • صورة</span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black text-white" data-i18n="mode_b_title">دراسة عادية</h3>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed" data-i18n="mode_b_desc">
+          أسئلة دراسية يمكنك الإجابة عنها بالكتابة أو التحدث الصوتي أو إرسال صورة للإجابة.
+        </p>
+      </button>
+    </section>
+
+    <!-- الوضع الأول: الدراسة الترفيهية -->
+    <section id="panel-recreational" class="space-y-5 animate-pop-in">
+      <div class="study-panel rounded-3xl p-4 sm:p-6 border-amber-400/30 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-2">
+            <h3 class="text-base sm:text-lg font-black text-amber-300" data-i18n="play_style_heading">نمط اللعب:</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setPlayStyle('robot_luck')" id="style-btn-robot_luck" class="btn-bounce px-3.5 py-2 rounded-xl border-2 border-amber-400 bg-amber-500/20 text-amber-200 font-black text-xs sm:text-sm">
+                🎲 <span data-i18n="style_robot_luck">ضد الروبوت (حظ)</span>
+              </button>
+              <button onclick="setPlayStyle('first_button')" id="style-btn-first_button" class="btn-bounce px-3.5 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-sky-200 font-black text-xs sm:text-sm">
+                🚨 <span data-i18n="style_first_button">الضغط على الزر أولاً</span>
+              </button>
+              <button onclick="setPlayStyle('solo')" id="style-btn-solo" class="btn-bounce px-3.5 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-emerald-200 font-black text-xs sm:text-sm">
+                🧘 <span data-i18n="style_solo">اللعب منفرداً</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="robot-level-selector-box">
+            <h3 class="text-xs sm:text-sm font-black text-amber-300 mb-1.5" data-i18n="robot_diff_heading">صعوبة الروبوت:</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setBotLevel('easy')" id="lvl-btn-easy" class="btn-bounce px-3.5 py-2 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-emerald-200 font-black text-xs" data-i18n="lvl_easy">سهل</button>
+              <button onclick="setBotLevel('medium')" id="lvl-btn-medium" class="btn-bounce px-3.5 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-amber-200 font-black text-xs" data-i18n="lvl_med">متوسط</button>
+              <button onclick="setBotLevel('hard')" id="lvl-btn-hard" class="btn-bounce px-3.5 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-rose-300 font-black text-xs" data-i18n="lvl_hard">صعب</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-slate-800">
+          <div id="catalog-categories" class="flex flex-wrap gap-1.5"></div>
+          <input id="catalog-search" oninput="renderGamesList()" type="text" placeholder="بحث في الألعاب..." class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div id="games-216-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-h-80 overflow-y-auto p-1"></div>
+      </div>
+
+      <!-- ساحة اللعب -->
+      <div id="vs-robot-arena" class="hidden study-panel rounded-3xl p-5 sm:p-7 border-2 border-amber-400/60 space-y-5 animate-pop-in">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span id="arena-game-num" class="text-xs font-black px-3 py-1 rounded-full bg-amber-400/20 text-amber-300">لعبة #1</span>
+            <h4 id="arena-game-name" class="text-lg sm:text-xl font-black text-white mt-1">تحدي المعلومات</h4>
+          </div>
+          <button onclick="closeVsArena()" class="btn-bounce px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
+            ✕ إغلاق
+          </button>
+        </div>
+
+        <div id="vs-scoreboard-grid" class="grid grid-cols-3 items-center gap-3 bg-slate-950/90 p-4 rounded-2xl border border-slate-800 text-center">
+          <div class="space-y-1">
+            <span class="text-3xl block">🎓</span>
+            <span id="vs-player-name" class="text-xs sm:text-sm font-black text-emerald-300 block truncate">جعفر احمد</span>
+            <span id="vs-player-score" class="text-2xl sm:text-3xl font-black text-white block">0</span>
+          </div>
+
+          <div class="space-y-1">
+            <span id="vs-center-badge" class="text-xs font-black px-3 py-1 rounded-full bg-amber-500/20 text-amber-300">حظ</span>
+            <p id="vs-round-indicator" class="text-xs text-slate-400 font-bold">جولة 1 من 5</p>
+            <p id="vs-bot-thinking" class="text-[11px] font-extrabold text-sky-300"></p>
+          </div>
+
+          <div id="vs-opponent-col" class="space-y-1">
+            <span class="text-3xl block">🤖</span>
+            <span id="vs-bot-name" class="text-xs sm:text-sm font-black text-rose-300 block">الروبوت</span>
+            <span id="vs-bot-score" class="text-2xl sm:text-3xl font-black text-white block">0</span>
+          </div>
+        </div>
+
+        <div id="vs-question-area" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- الوضع الثاني: الدراسة العادية (كتابة • صوت • صورة إجابة) -->
+    <section id="panel-standard" class="hidden study-panel rounded-3xl p-5 sm:p-7 border-emerald-400/35 space-y-5 animate-pop-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-emerald-300" data-i18n="std_panel_title">
+            الدراسة العادية: أسئلة بالكتابة أو الصوت أو صورة الإجابة
+          </h3>
+          <p class="text-xs text-slate-300" data-i18n="std_panel_sub">
+            أجب عن السؤال كتابياً، أو تحدث عبر الميكروفون، أو أرفق صورة من دفترك كإجابة.
+          </p>
+        </div>
+        <button onclick="nextStandardQuestion()" class="btn-bounce px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm">
+          سؤال جديد ↻
+        </button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-4">
+        <p id="std-question-text" class="text-sm sm:text-base font-black text-amber-200"></p>
+
+        <textarea id="std-answer-text" rows="2" placeholder="اكتب إجابتك هنا..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400"></textarea>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="startVoiceAnswer()" class="btn-bounce px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm">
+            🎤 تحدث للإجابة
+          </button>
+
+          <label class="btn-bounce cursor-pointer px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs sm:text-sm">
+            📸 إرسال صورة الإجابة
+            <input type="file" accept="image/*" class="hidden" onchange="attachAnswerPhoto(event)" />
+          </label>
+
+          <button onclick="checkStandardAnswer()" class="btn-bounce px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm">
+            تحقق من الإجابة
+          </button>
+        </div>
+
+        <div id="std-answer-preview"></div>
+        <div id="std-feedback" class="text-xs sm:text-sm font-bold text-emerald-300"></div>
+      </div>
+    </section>
+
+    <!-- المؤقتات التفاعلية مع رسم قط لطيف نائم على وسادة -->
+    <section class="study-panel rounded-3xl p-5 sm:p-7 border-amber-400/30">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-amber-300" data-i18n="visual_timer_title">
+            مؤقتات الدراسة التفاعلية
+          </h3>
+          <p class="text-xs text-slate-300 mt-0.5" data-i18n="visual_timer_sub">
+            كلما زاد عدد الدقائق يكبر حجم الشكل ويتباطأ ذوبانه أو استواؤه بحسب المدة المختارة.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="switchTimerTheme('cat')" id="theme-pill-cat" class="btn-bounce px-3 py-2 rounded-xl border-2 border-amber-400 bg-amber-500/20 text-amber-200 font-extrabold text-xs">
+            😴 <span data-i18n="t_cat">قط نائم على وسادة</span>
+          </button>
+          <button onclick="switchTimerTheme('ice')" id="theme-pill-ice" class="btn-bounce px-3 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-sky-200 font-extrabold text-xs">
+            ❄️ <span data-i18n="t_ice">مكعب ثلج</span>
+          </button>
+          <button onclick="switchTimerTheme('coffee')" id="theme-pill-coffee" class="btn-bounce px-3 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-amber-200 font-extrabold text-xs">
+            ☕ <span data-i18n="t_coffee">كوب قهوة</span>
+          </button>
+          <button onclick="switchTimerTheme('chicken')" id="theme-pill-chicken" class="btn-bounce px-3 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-orange-200 font-extrabold text-xs">
+            🍗 <span data-i18n="t_chicken">طهو الدجاج</span>
+          </button>
+          <button onclick="switchTimerTheme('egg')" id="theme-pill-egg" class="btn-bounce px-3 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-yellow-200 font-extrabold text-xs">
+            🥚 <span data-i18n="t_egg">سلق البيض</span>
+          </button>
+          <button onclick="switchTimerTheme('family')" id="theme-pill-family" class="btn-bounce px-3 py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-indigo-200 font-extrabold text-xs">
+            🏠 <span data-i18n="t_family">موعد العائلة</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="family-member-bar" class="hidden mb-4 p-3.5 rounded-2xl bg-indigo-950/50 border border-indigo-400/30 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs sm:text-sm font-black text-indigo-200" data-i18n="family_who_lbl">اختر الفرد المنتظر:</span>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setFamilyMember('الوالد')" id="fam-btn-الوالد" class="btn-bounce px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">الوالد</button>
+          <button onclick="setFamilyMember('الوالدة')" id="fam-btn-الوالدة" class="btn-bounce px-3.5 py-1.5 rounded-xl bg-slate-800 text-white font-bold text-xs">الوالدة</button>
+          <button onclick="setFamilyMember('الأخ')" id="fam-btn-الأخ" class="btn-bounce px-3.5 py-1.5 rounded-xl bg-slate-800 text-white font-bold text-xs">الأخ</button>
+          <button onclick="setFamilyMember('الأخت')" id="fam-btn-الأخت" class="btn-bounce px-3.5 py-1.5 rounded-xl bg-slate-800 text-white font-bold text-xs">الأخت</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+        <div class="bg-slate-950/90 rounded-3xl p-5 border border-slate-800 flex flex-col items-center justify-center min-h-[260px]">
+
+          <!-- قط لطيف نائم على وسادة مع 😴 و Zzz -->
+          <div id="scene-cat" class="flex flex-col items-center relative">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-2xl">😴</span>
+              <span id="svg-cat-zzz" class="zzz-float text-sm font-black tracking-wider text-sky-300">Zzz</span>
+            </div>
+            <svg id="svg-cat-group" width="240" height="190" viewBox="0 0 240 190" class="cat-breathing">
+              <!-- وسادة ناعمة -->
+              <rect x="34" y="128" width="172" height="44" rx="20" fill="#312e81" stroke="#818cf8" stroke-width="2" />
+              <rect x="44" y="134" width="152" height="32" rx="16" fill="#4338ca" opacity="0.55" />
+              <!-- جسم القط اللطيف -->
+              <ellipse cx="128" cy="126" rx="46" ry="22" fill="#fbbf24" />
+              <!-- ذيل ملتف بهدوء -->
+              <path d="M172 126 Q194 120 190 104" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" />
+              <!-- رأس القط -->
+              <circle cx="88" cy="112" r="25" fill="#fcd34d" />
+              <!-- أذنان ناعمتان -->
+              <polygon points="66,96 72,72 84,92" fill="#fbbf24" />
+              <polygon points="92,92 104,72 110,96" fill="#fbbf24" />
+              <polygon points="71,94 74,79 81,92" fill="#fda4af" />
+              <polygon points="95,92 102,79 105,94" fill="#fda4af" />
+              <!-- عيون مغمضة بسلام -->
+              <g id="cat-eyes-sleeping">
+                <path d="M75 112 Q80 117 85 112" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M91 112 Q96 117 101 112" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+              <g id="cat-eyes-awake" class="hidden">
+                <circle cx="80" cy="111" r="3.8" fill="#1e1b4b" />
+                <circle cx="96" cy="111" r="3.8" fill="#1e1b4b" />
+              </g>
+              <!-- أنف وفم صغير لطيف -->
+              <circle cx="88" cy="118" r="2.6" fill="#fb7185" />
+              <path d="M84 122 Q88 125 92 122" fill="none" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- مكعب الثلج -->
+          <div id="scene-ice" class="hidden flex flex-col items-center">
+            <svg width="240" height="190" viewBox="0 0 240 190">
+              <path d="M55 26 L72 166 Q74 176 84 176 L156 176 Q166 176 168 166 L185 26" fill="rgba(186, 230, 253, 0.08)" stroke="#7dd3fc" stroke-width="3" />
+              <g id="svg-ice-cube" transform="translate(120, 158) scale(1)">
+                <rect x="-32" y="-64" width="64" height="64" rx="14" fill="rgba(186, 230, 253, 0.88)" stroke="#f0f9ff" stroke-width="3" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- كوب القهوة -->
+          <div id="scene-coffee" class="hidden flex flex-col items-center">
+            <svg width="240" height="190" viewBox="0 0 240 190">
+              <g id="svg-coffee-steam">
+                <path class="steam-line" d="M92 64 Q82 46 92 30" fill="none" stroke="#fef3c7" stroke-width="3.5" stroke-linecap="round" />
+                <path class="steam-line" style="animation-delay:0.7s;" d="M120 58 Q130 40 120 22" fill="none" stroke="#fef3c7" stroke-width="3.5" stroke-linecap="round" />
+                <path class="steam-line" style="animation-delay:1.4s;" d="M148 64 Q138 46 148 30" fill="none" stroke="#fef3c7" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+              <path d="M166 90 Q192 90 192 116 Q192 142 166 142" fill="none" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" />
+              <path d="M68 78 L172 78 L160 150 Q156 166 120 166 Q84 166 80 150 Z" fill="#f8fafc" />
+              <ellipse id="svg-coffee-liquid" cx="120" cy="80" rx="50" ry="9" fill="#d97706" />
+            </svg>
+          </div>
+
+          <!-- طهو الدجاج -->
+          <div id="scene-chicken" class="hidden flex flex-col items-center">
+            <svg width="240" height="190" viewBox="0 0 240 190">
+              <g id="svg-chicken-body" transform="translate(120, 118) scale(1)">
+                <ellipse cx="0" cy="0" rx="52" ry="32" fill="#fbcfe8" id="chicken-meat-fill" />
+                <rect x="-66" y="-10" width="20" height="9" rx="4" fill="#f8fafc" />
+                <rect x="46" y="-10" width="20" height="9" rx="4" fill="#f8fafc" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- سلق البيض -->
+          <div id="scene-egg" class="hidden flex flex-col items-center">
+            <svg width="240" height="190" viewBox="0 0 240 190">
+              <rect x="52" y="96" width="136" height="68" rx="14" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="2.5" />
+              <g id="svg-egg-shape" transform="translate(120, 128) scale(1)">
+                <ellipse cx="0" cy="0" rx="25" ry="33" fill="#fef9c3" stroke="#fde047" stroke-width="2.5" />
+                <circle id="svg-egg-yolk" cx="0" cy="4" r="10" fill="#facc15" opacity="0.4" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- موعد العائلة -->
+          <div id="scene-family" class="hidden flex flex-col items-center space-y-2">
+            <div class="text-6xl">🏠</div>
+            <p id="family-arrival-headline" class="text-base font-black text-indigo-200">في انتظار وصول الوالد</p>
+            <div class="w-48 h-3 bg-slate-800 rounded-full overflow-hidden border border-indigo-400/30">
+              <div id="family-progress-bar" class="h-full bg-gradient-to-l from-indigo-400 to-amber-400 transition-all duration-300" style="width: 15%"></div>
+            </div>
+          </div>
+
+          <p id="timer-scene-caption" class="text-xs sm:text-sm font-extrabold text-amber-200 mt-2 text-center">
+            القط نائم على الوسادة بهدوء — زِد الدقائق لتكبير المدة وتبطيء التدرج.
+          </p>
+        </div>
+
+        <div class="space-y-4 bg-slate-900/80 p-5 rounded-3xl border border-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-400" data-i18n="lbl_rem_time">الوقت المتبقي:</span>
+            <span id="timer-clock-display" class="text-3xl sm:text-4xl font-black font-mono text-white tracking-wider">15:00</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setTimerDuration(10)" class="btn-bounce px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">10 د</button>
+            <button onclick="setTimerDuration(15)" class="btn-bounce px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">15 د</button>
+            <button onclick="setTimerDuration(25)" class="btn-bounce px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">25 د</button>
+            <button onclick="setTimerDuration(45)" class="btn-bounce px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">45 د</button>
+            <button onclick="setTimerDuration(60)" class="btn-bounce px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">60 د</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="custom-timer-mins" type="number" min="1" max="600" placeholder="عدد الدقائق..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+            <button onclick="applyCustomTimerMins()" class="btn-bounce px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-extrabold text-xs sm:text-sm">
+              ضبط
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 pt-1">
+            <button id="timer-play-btn" onclick="toggleMainVisualTimer()" class="btn-bounce flex-1 py-3 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black text-sm shadow-lg">
+              ▶️ بدء المؤقت
+            </button>
+            <button onclick="resetMainVisualTimer()" class="btn-bounce px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm">
+              🔄 إعادة
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة تعديل الاسم -->
+  <div id="edit-name-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="study-panel max-w-md w-full rounded-3xl p-6 space-y-4 animate-pop-in">
+      <h3 class="text-lg font-black text-amber-300">تعديل الاسم</h3>
+      <input id="player-name-input" type="text" class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-700 text-white font-bold focus:outline-none focus:border-amber-400" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('edit-name-modal')" class="btn-bounce px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
+        <button onclick="commitPlayerName()" class="btn-bounce px-5 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة معاينة الصورة -->
+  <div id="photo-viewer-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="study-panel max-w-xl w-full rounded-3xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto animate-pop-in">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-black text-sky-300">معاينة الصورة الدراسية</h3>
+        <button onclick="closeModal('photo-viewer-modal')" class="text-slate-400 hover:text-white text-lg font-black">✕</button>
+      </div>
+      <img id="viewer-img-el" src="" alt="صورة دراسية" class="w-full max-h-72 object-contain rounded-2xl bg-slate-950 border border-slate-800" />
+      <p id="viewer-question-txt" class="text-sm font-bold text-amber-200"></p>
+    </div>
+  </div>
+
+  <script>
+    const TRANSLATIONS = {
+      ar: {
+        google_picker_title: "اختر الحساب للمتابعة",
+        google_picker_sub: "تطوير: جعفر احمد • اختر حساب Google أو iPad/Apple وحدد اسمك",
+        add_google_lbl: "إضافة حساب أو تعديل الاسم:",
+        sleepy_heading: "وضع النوم مفعل حالياً 😴",
+        sleepy_body: "التطبيق في وضع الراحة الآن. يمكنك إيقاظه في أي وقت لمتابعة الدراسة والحفاظ على الستريك اليومي.",
+        wake_up_btn: "إيقاظ التطبيق ومتابعة الدراسة",
+        btn_switch_acc: "تبديل الحساب",
+        nav_sleepy: "وضع النوم",
+        nav_download: "تنزيل الملف",
+        welcome_hero: "أهلاً بك يا",
+        streak_rule_txt: "الستريك يزيد عند دراسة 10 دقائق أو أكثر يومياً، ويبقى في مكانه عند عدم الدراسة",
+        lbl_country: "الدولة / المنهج:",
+        lbl_subject: "المادة الدراسية:",
+        lbl_hours: "الهدف اليومي للدراسة:",
+        photos_sec_title: "تصوير المواد الدراسية والأسئلة الذكية",
+        photos_sec_desc: "التقط صورة بالكاميرا أو اختر صوراً من المعرض ليقوم المساعد الدراسي بطرح أسئلة عليها والإجابة عن استفساراتك.",
+        btn_take_camera: "تصوير بالكاميرا",
+        btn_pick_gallery: "اختيار من المعرض",
+        btn_ask_photos: "طرح أسئلة من الصور",
+        btn_ask_ai: "إرسال السؤال",
+        soundscape_title: "أصوات الطبيعة والموسيقى الهادئة",
+        soundscape_sub: "أصوات مطر، غابة، وموسيقى نوم هادئة للتركيز والاسترخاء",
+        snd_rain: "مطر",
+        snd_forest: "غابة",
+        snd_sleep: "موسيقى نوم هادئة",
+        snd_calm: "هادئة",
+        snd_stop: "إيقاف",
+        badge_rec: "ألعاب • روبوت • وحدي",
+        mode_a_title: "دراسة ترفيهية",
+        mode_a_desc: "ألعاب تعليمية متعددة؛ العب وحدك أو ضد الروبوت باختيار الصعوبة مع عنصر الحظ وسباق الزر.",
+        badge_std: "كتابة • صوت • صورة إجابة",
+        mode_b_title: "دراسة عادية",
+        mode_b_desc: "أسئلة دراسية يمكنك الإجابة عنها بالكتابة أو التحدث الصوتي أو إرسال صورة للإجابة.",
+        play_style_heading: "نمط اللعب:",
+        style_robot_luck: "ضد الروبوت (حظ)",
+        style_first_button: "الضغط على الزر أولاً",
+        style_solo: "اللعب منفرداً",
+        robot_diff_heading: "صعوبة الروبوت:",
+        lvl_easy: "سهل",
+        lvl_med: "متوسط",
+        lvl_hard: "صعب",
+        std_panel_title: "الدراسة العادية: أسئلة بالكتابة أو الصوت أو صورة الإجابة",
+        std_panel_sub: "أجب عن السؤال كتابياً، أو تحدث عبر الميكروفون، أو أرفق صورة من دفترك كإجابة.",
+        visual_timer_title: "مؤقتات الدراسة التفاعلية",
+        visual_timer_sub: "كلما زاد عدد الدقائق يكبر حجم الشكل ويتباطأ ذوبانه أو استواؤه بحسب المدة المختارة.",
+        t_cat: "قط نائم على وسادة",
+        t_ice: "مكعب ثلج",
+        t_coffee: "كوب قهوة",
+        t_chicken: "طهو الدجاج",
+        t_egg: "سلق البيض",
+        t_family: "موعد العائلة",
+        family_who_lbl: "اختر الفرد المنتظر:",
+        lbl_rem_time: "الوقت المتبقي:"
+      },
+      en: {
+        google_picker_title: "Choose an Account to Continue",
+        google_picker_sub: "Developed by: Jaafar Ahmad • Select a Google or Apple/iPad account and set your name",
+        add_google_lbl: "Add an account or edit your name:",
+        sleepy_heading: "Sleep Mode is Active 😴",
+        sleepy_body: "The app is resting now. Wake it up anytime to continue studying and keep your daily streak.",
+        wake_up_btn: "Wake Up and Continue Studying",
+        btn_switch_acc: "Switch Account",
+        nav_sleepy: "Sleep Mode",
+        nav_download: "Download File",
+        welcome_hero: "Welcome,",
+        streak_rule_txt: "Streak rises with 10+ minutes of study per day and stays put when unstudied",
+        lbl_country: "Country / Curriculum:",
+        lbl_subject: "Subject:",
+        lbl_hours: "Daily Study Goal:",
+        photos_sec_title: "Study Photos & Smart Questions",
+        photos_sec_desc: "Capture with camera or pick gallery images to generate study questions and ask questions.",
+        btn_take_camera: "Take Photo",
+        btn_pick_gallery: "Pick from Gallery",
+        btn_ask_photos: "Questions from Photos",
+        btn_ask_ai: "Ask Assistant",
+        soundscape_title: "Nature Sounds & Calm Music",
+        soundscape_sub: "Rain, forest, and calm sleep music for focus and relaxation",
+        snd_rain: "Rain",
+        snd_forest: "Forest",
+        snd_sleep: "Calm Sleep Music",
+        snd_calm: "Calm",
+        snd_stop: "Stop",
+        badge_rec: "Games • Bot • Solo",
+        mode_a_title: "Recreational Study",
+        mode_a_desc: "Interactive learning games; play solo or against a bot with luck and button speed rounds.",
+        badge_std: "Type • Voice • Photo Answer",
+        mode_b_title: "Standard Study",
+        mode_b_desc: "Study questions you can answer by typing, speaking aloud, or attaching a photo.",
+        play_style_heading: "Play Mode:",
+        style_robot_luck: "Vs Bot (Luck)",
+        style_first_button: "Press Button First",
+        style_solo: "Play Solo",
+        robot_diff_heading: "Bot Difficulty:",
+        lvl_easy: "Easy",
+        lvl_med: "Medium",
+        l
